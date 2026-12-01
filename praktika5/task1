@@ -1,0 +1,8 @@
+TAX_RATE = 0.13
+
+year_income = float(input("Введите ваш годовой доход в рублях: "))
+tax_amount = year_income * TAX_RATE
+net_income = year_income - tax_amount
+print(f"общая сумма доходов:{year_income:.2f} руб.")
+print(f"Сумма рассчитаного налога: {tax_amount:.2f} руб.")
+print(f"Сумма после вычета налога: {net_income:.2f}руб.")
