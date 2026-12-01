@@ -1,0 +1,5 @@
+SEATS_PER_COMPARTMENT = 4
+
+seat = int(input("Введите номер места: "))
+vagon = (seat - 1) // SEAT_PER_COMPARTMENTS + 1
+print(vagon)
