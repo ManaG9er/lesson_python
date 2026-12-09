@@ -1,0 +1,47 @@
+import random
+
+status_input = input("Введите код статуса заказа " "(pending, processing, shipped, delivered, cancelled): ").strip().lower()
+
+match status_input:
+    case "pending":
+        status_ru = "В ожидании"
+        emoji = "⏳"
+        description = "Ваш заказ принят и ожидает подтверждения"
+        wait_time = f"{random.randint(10, 30)} минут"
+        recommendation = "Ожидайте уведомления о начале сборки"
+    case "processing":
+        status_ru = "В обработке"
+        emoji = "⚙️"
+        description = "Ваш заказ собирается и упаковывается на складе"
+        wait_time = f"{random.randint(1, 3)} часа(ов)"
+        recommendation = "Проверьте правильность адреса доставки"
+    case "shipped":
+        status_ru = "Отправлено"
+        emoji = "✈️"
+        description = "Ваш заказ находится в пути к вам"
+        wait_time = f"{random.randint(2, 5)} дней"
+        recommendation = "Следите за уведомлениями о доставке"
+    case "delivered":
+        status_ru = "Доставлено"
+        emoji = "✅"
+        description = "Заказ успешно вручен получателю"
+        wait_time = "0 минут (завершено)"
+        recommendation = "Оцените качество обслуживания в приложении"
+    case "cancelled":
+        status_ru = "Отменено"
+        emoji = "❌"
+        description = "Заказ был отменен"
+        wait_time = "Не применимо"
+        recommendation = "При необходимости оформите заказ заново"
+    case _:
+        print(f'\n❌ Ошибка: Неизвестный статус "{status_input}"')
+        print("Доступные статусы: ""pending, processing, shipped, delivered, cancelled")
+        exit()
+
+print("\n╔════════════════════════════════════════════╗")
+print("║          📦 СТАТУС ВАШЕГО ЗАКАЗА 📦        ║")
+print("╚════════════════════════════════════════════╝\n")
+print(f"Статус: {status_ru} {emoji}")
+print(f"Описание: {description}")
+print(f"Примерное время: {wait_time}")
+print(f"Рекомендация: {recommendation}")
